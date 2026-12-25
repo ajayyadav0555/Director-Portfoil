@@ -1,5 +1,5 @@
 @import "tailwindcss";
-
+/* 
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -23,4 +23,114 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+} */
+
+
+
+/* Aarti Yadav portfolio: colour scheme (Tailwind v4 + plain CSS variables)
+   Paste into app/globals.css, below @import "tailwindcss"; */
+
+@theme {
+  /* Brand palette -> utilities like bg-aubergine, text-champagne, border-champagne/30 */
+  --color-aubergine: #170c17;
+  /* main background, dark bands, footer */
+  --color-wine: #5a1427;
+  /* Brand DNA band, accents, headlines on light */
+  --color-plum: #3a1530;
+  /* secondary backgrounds, cards, shadows on dark */
+  --color-champagne: #d9bf94;
+  /* buttons, rules, icons, eyebrows. A line, never a large fill */
+  --color-pearl: #f3ece4;
+  /* main text on dark, light backgrounds */
+  --color-muted: #b9a9ad;
+  /* secondary text on dark */
+  --color-ink: #2a1f2a;
+  /* text on light backgrounds */
+  --color-rose: #e8a5a5;
+  /* form error text */
+
+  /* Case-study palette chips (use only inside The Taupe Hour, Velvet and Light, The Stable) */
+  --color-taupe: #a89683;
+  --color-sage: #8c9373;
+  --color-emerald: #1f7a4d;
+  --color-brass: #c9a96a;
+
+  /* Fonts (wired up by next/font, see layout.tsx) */
+  --font-serif: var(--font-bodoni), Georgia, serif;
+  --font-sans: var(--font-jost), system-ui, sans-serif;
+}
+
+:root {
+  /* Semantic tokens: use these in components so the look can change in one place */
+  --bg: var(--color-aubergine);
+  --bg-band: var(--color-wine);
+  --bg-card: color-mix(in srgb, var(--color-plum) 40%, transparent);
+  --text: var(--color-pearl);
+  --text-muted: var(--color-muted);
+  --accent: var(--color-champagne);
+  --rule: color-mix(in srgb, var(--color-champagne) 30%, transparent);
+  --card-border: color-mix(in srgb, var(--color-champagne) 45%, transparent);
+  --glow: radial-gradient(circle at 0% 100%, var(--color-wine) 0%, transparent 60%);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Components */
+.btn {
+  background: var(--accent);
+  color: var(--color-aubergine);
+  border-radius: 999px;
+  height: 48px;
+  padding: 0 28px;
+}
+
+.btn-outline {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  border-radius: 999px;
+  height: 48px;
+  padding: 0 28px;
+}
+
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--color-wine);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+.hero-background {
+  position: relative;
+  background:
+    radial-gradient(
+      circle at 0% 100%,
+      #5A1427 0%,
+      rgba(90, 20, 39, 0) 60%
+    ),
+    #170C17;
+  overflow: hidden;
 }
