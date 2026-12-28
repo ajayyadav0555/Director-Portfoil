@@ -14,8 +14,7 @@ const facts = [
     { label: "Disciplines", value: "Web and app, shoots, strategy, content" },
     { label: "Niches", value: "Fashion, jewellery, food, weddings" },
     { label: "Clients", value: "50+ across 4 countries" },
-    { label: "Availability", value: "Booking from [Month, Year]", full: true, live: true },
-];
+    { label: "Availability", value: "Open for new projects", full: true, live: true },];
 
 const beliefWords = ["Luxury", "is", "not", "a", "price.", "It", "is", "the", "feeling", "of", "being"];
 

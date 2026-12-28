@@ -42,6 +42,9 @@ const PROJECTS_URL = 'https://director-portfoil.onrender.com/api/projects'
 // The API has no image shape, so cards follow this repeating pattern.
 const RATIOS = [0.8, 1.25, 1.25, 0.8, 1, 1.25]
 
+// Cloudinary puts "/video/upload/" in the address of every video.
+const isVideoUrl = (url: string) => url.includes('/video/upload/')
+
 const filters = [
     'All',
     'Web and App',
@@ -491,7 +494,18 @@ const ProjectCard = ({
             }}
         >
             {/* Picture: real photo if set, otherwise your gradient class */}
-            {project.image && !imageFailed ? (
+            {project.image && !imageFailed && isVideoUrl(project.image) ? (
+                <video
+                    src={project.image}
+                    aria-label={project.alt}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    onError={() => setImageFailed(true)}
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+            ) : project.image && !imageFailed ? (
                 <Image
                     src={project.image}
                     alt={project.alt}
@@ -566,9 +580,20 @@ const ProjectDetail = ({ project, onClose }: { project: Project; onClose: () => 
             </button>
 
             <div className="grid min-h-full lg:grid-cols-[1.3fr_1fr]">
-                {/* The whole photo, never cropped */}
+                {/* The whole photo or video, never cropped */}
                 <div className="relative h-[65dvh] bg-[#241322] lg:sticky lg:top-0 lg:h-[100dvh]">
-                    {project.image ? (
+                    {project.image && isVideoUrl(project.image) ? (
+                        <video
+                            src={project.image}
+                            aria-label={project.alt}
+                            controls
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="absolute inset-0 h-full w-full object-contain"
+                        />
+                    ) : project.image ? (
                         <Image
                             src={project.image}
                             alt={project.alt}
